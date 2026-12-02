@@ -48,7 +48,11 @@ test.describe('Cart and checkout', () => {
     await expect(checkoutPage.total).toHaveText(`Total: ${product.total}`);
   });
 
-  test('purchase completes with a confirmation', async ({ cartPage, checkoutPage, inventoryPage }) => {
+  test('purchase completes with a confirmation', async ({
+    cartPage,
+    checkoutPage,
+    inventoryPage,
+  }) => {
     await cartPage.checkout();
     await checkoutPage.fillDetails(customer);
     await checkoutPage.continue();

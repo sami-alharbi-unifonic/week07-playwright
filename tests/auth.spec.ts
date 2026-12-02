@@ -1,49 +1,32 @@
 import { test, expect } from './fixtures';
+import { users, invalidLogins } from '../data/users';
 
 test.describe('Authentication', () => {
-  test('standard user can log in', async ({ page, login, users }) => {
-    await login(users.standard.username, users.standard.password);
-
-    await expect(page.getByTestId('title')).toHaveText('Products');
-    await expect(page.getByTestId('inventory-list')).toBeVisible();
+  test.beforeEach(async ({ loginPage }) => {
+    await loginPage.goto();
   });
 
-  test('locked out user is rejected', async ({ page, login, users }) => {
-    await login(users.lockedOut.username, users.lockedOut.password);
+  test('standard user can log in', async ({ loginPage, inventoryPage }) => {
+    await loginPage.login(users.standard.username, users.standard.password);
 
-    await expect(page.getByTestId('error')).toHaveText(
-      'Epic sadface: Sorry, this user has been locked out.',
-    );
-    await expect(page.getByTestId('login-button')).toBeVisible();
+    await expect(inventoryPage.title).toHaveText('Products');
+    await expect(inventoryPage.list).toBeVisible();
   });
 
-  test('wrong password is rejected', async ({ page, login, users }) => {
-    await login(users.standard.username, 'wrong_password');
+  for (const { title, username, password, error } of invalidLogins) {
+    test(title, async ({ loginPage }) => {
+      await loginPage.login(username, password);
 
-    await expect(page.getByTestId('error')).toHaveText(
-      'Epic sadface: Username and password do not match any user in this service',
-    );
-  });
+      await expect(loginPage.error).toHaveText(error);
+      await expect(loginPage.loginButton).toBeVisible();
+    });
+  }
 
-  test('username is required', async ({ page, login, users }) => {
-    await login('', users.standard.password);
+  test('user can log out', async ({ loginPage, inventoryPage }) => {
+    await loginPage.login(users.standard.username, users.standard.password);
+    await inventoryPage.logout();
 
-    await expect(page.getByTestId('error')).toHaveText('Epic sadface: Username is required');
-  });
-
-  test('password is required', async ({ page, login, users }) => {
-    await login(users.standard.username, '');
-
-    await expect(page.getByTestId('error')).toHaveText('Epic sadface: Password is required');
-  });
-
-  test('user can log out', async ({ page, login, users }) => {
-    await login(users.standard.username, users.standard.password);
-
-    await page.getByRole('button', { name: 'Open Menu' }).click();
-    await page.getByTestId('logout-sidebar-link').click();
-
-    await expect(page.getByTestId('login-button')).toBeVisible();
-    await expect(page.getByTestId('inventory-list')).toBeHidden();
+    await expect(loginPage.loginButton).toBeVisible();
+    await expect(inventoryPage.list).toBeHidden();
   });
 });

@@ -1,7 +1,7 @@
 {
-  "name": "week06-playwright",
+  "name": "week07-playwright",
   "version": "1.0.0",
-  "description": "Playwright tests for the Sauce Demo shop: login, cart and checkout on Chromium and Firefox",
+  "description": "Maintainable Playwright tests for the Sauce Demo shop using page objects and typed test data",
   "private": true,
   "scripts": {
     "test": "playwright test",
@@ -13,7 +13,7 @@
     "format": "prettier --write ."
   },
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.64.1",

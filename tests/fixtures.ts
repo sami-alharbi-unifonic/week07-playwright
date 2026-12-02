@@ -1,26 +1,28 @@
 import { test as base, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
+import { CartPage } from '../pages/CartPage';
+import { CheckoutPage } from '../pages/CheckoutPage';
 
-const users = {
-  standard: { username: 'standard_user', password: 'secret_sauce' },
-  lockedOut: { username: 'locked_out_user', password: 'secret_sauce' },
+type Pages = {
+  loginPage: LoginPage;
+  inventoryPage: InventoryPage;
+  cartPage: CartPage;
+  checkoutPage: CheckoutPage;
 };
 
-type Fixtures = {
-  users: typeof users;
-  login: (username: string, password: string) => Promise<void>;
-};
-
-export const test = base.extend<Fixtures>({
-  users: async ({}, use) => {
-    await use(users);
+export const test = base.extend<Pages>({
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
   },
-  login: async ({ page }, use) => {
-    await use(async (username, password) => {
-      await page.goto('/');
-      await page.getByTestId('username').fill(username);
-      await page.getByTestId('password').fill(password);
-      await page.getByTestId('login-button').click();
-    });
+  inventoryPage: async ({ page }, use) => {
+    await use(new InventoryPage(page));
+  },
+  cartPage: async ({ page }, use) => {
+    await use(new CartPage(page));
+  },
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
 });
 

@@ -9,26 +9,19 @@ Feature: Authentication
     Then I see the Products page
     And I see the product list
 
-  Scenario: Locked out user is rejected
+  Scenario Outline: Invalid login is rejected
     Given I am on the login page
-    When I log in with the locked out user
-    Then I see the error "Epic sadface: Sorry, this user has been locked out."
+    When I log in with <credentials>
+    Then I see the error "<error>"
     And I am still on the login page
 
-  Scenario: Wrong password is rejected
-    Given I am on the login page
-    When I log in with the standard user and a wrong password
-    Then I see the error "Epic sadface: Username and password do not match any user in this service"
-
-  Scenario: Username is required
-    Given I am on the login page
-    When I log in with an empty username and a correct password
-    Then I see the error "Epic sadface: Username is required"
-
-  Scenario: Password is required
-    Given I am on the login page
-    When I log in with a correct username and an empty password
-    Then I see the error "Epic sadface: Password is required"
+    Examples:
+      | credentials                              | error                                                                     |
+      | the locked out user                      | Epic sadface: Sorry, this user has been locked out.                       |
+      | the standard user and a wrong password   | Epic sadface: Username and password do not match any user in this service |
+      | an unknown user                          | Epic sadface: Username and password do not match any user in this service |
+      | an empty username and a correct password | Epic sadface: Username is required                                        |
+      | a correct username and an empty password | Epic sadface: Password is required                                        |
 
   Scenario: User can log out
     Given I am logged in as the standard user

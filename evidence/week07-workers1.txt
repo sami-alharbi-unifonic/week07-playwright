@@ -1,0 +1,32 @@
+
+Running 22 tests using 1 worker
+
+  ✓   1 [chromium] › tests\auth.spec.ts:9:7 › Authentication › standard user can log in (5.9s)
+  ✓   2 [chromium] › tests\auth.spec.ts:17:9 › Authentication › locked out user is rejected (1.5s)
+  ✓   3 [chromium] › tests\auth.spec.ts:17:9 › Authentication › wrong password is rejected (1.5s)
+  ✓   4 [chromium] › tests\auth.spec.ts:17:9 › Authentication › unknown user is rejected (1.5s)
+  ✓   5 [chromium] › tests\auth.spec.ts:17:9 › Authentication › username is required (1.5s)
+  ✓   6 [chromium] › tests\auth.spec.ts:17:9 › Authentication › password is required (1.7s)
+  ✓   7 [chromium] › tests\auth.spec.ts:25:7 › Authentication › user can log out (2.5s)
+  ✓   8 [chromium] › tests\checkout.spec.ts:14:7 › Cart and checkout › cart shows the added product and price (1.7s)
+  ✓   9 [chromium] › tests\checkout.spec.ts:21:7 › Cart and checkout › checkout requires all fields (2.0s)
+  ✓  10 [chromium] › tests\checkout.spec.ts:36:7 › Cart and checkout › overview shows the correct order (2.0s)
+  ✓  11 [chromium] › tests\checkout.spec.ts:51:7 › Cart and checkout › purchase completes with a confirmation (1.9s)
+  ✓  12 [firefox] › tests\auth.spec.ts:9:7 › Authentication › standard user can log in (3.9s)
+  ✓  13 [firefox] › tests\auth.spec.ts:17:9 › Authentication › locked out user is rejected (1.6s)
+  ✓  14 [firefox] › tests\auth.spec.ts:17:9 › Authentication › wrong password is rejected (1.5s)
+  ✓  15 [firefox] › tests\auth.spec.ts:17:9 › Authentication › unknown user is rejected (1.7s)
+  ✓  16 [firefox] › tests\auth.spec.ts:17:9 › Authentication › username is required (1.6s)
+  ✓  17 [firefox] › tests\auth.spec.ts:17:9 › Authentication › password is required (1.6s)
+  ✓  18 [firefox] › tests\auth.spec.ts:25:7 › Authentication › user can log out (2.6s)
+  ✓  19 [firefox] › tests\checkout.spec.ts:14:7 › Cart and checkout › cart shows the added product and price (1.7s)
+  ✓  20 [firefox] › tests\checkout.spec.ts:21:7 › Cart and checkout › checkout requires all fields (2.0s)
+  ✓  21 [firefox] › tests\checkout.spec.ts:36:7 › Cart and checkout › overview shows the correct order (2.7s)
+  ✓  22 [firefox] › tests\checkout.spec.ts:51:7 › Cart and checkout › purchase completes with a confirmation (2.5s)
+
+  22 passed (51.1s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

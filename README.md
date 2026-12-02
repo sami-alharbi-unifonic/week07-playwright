@@ -149,8 +149,3 @@ One failure was found and fixed during the refactor:
 1. Add the other demo users, such as the problem user.
 2. Add WebKit.
 3. Run lint, format check and tests on every pull request.
-   <<<<<<< HEAD
-
-=======
-
-> > > > > > > 82a011be0fa9f5abffe73878d0ff2ae96ff0868a

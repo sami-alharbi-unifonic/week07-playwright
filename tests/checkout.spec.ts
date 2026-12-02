@@ -1,75 +1,61 @@
-import type { Page } from '@playwright/test';
 import { test, expect } from './fixtures';
-
-const product = { name: 'Sauce Labs Backpack', price: '$29.99' };
-const customer = { firstName: 'Test', lastName: 'Buyer', postalCode: '12345' };
-
-async function goToOverview(page: Page) {
-  await page.getByTestId('checkout').click();
-  await page.getByTestId('firstName').fill(customer.firstName);
-  await page.getByTestId('lastName').fill(customer.lastName);
-  await page.getByTestId('postalCode').fill(customer.postalCode);
-  await page.getByTestId('continue').click();
-}
+import { users } from '../data/users';
+import { customer, product } from '../data/checkout';
 
 test.describe('Cart and checkout', () => {
-  test.beforeEach(async ({ page, login, users }) => {
-    await login(users.standard.username, users.standard.password);
-
-    await page
-      .getByTestId('inventory-item')
-      .filter({ hasText: product.name })
-      .getByRole('button', { name: 'Add to cart' })
-      .click();
-    await expect(page.getByTestId('shopping-cart-badge')).toHaveText('1');
-    await page.getByTestId('shopping-cart-link').click();
+  test.beforeEach(async ({ loginPage, inventoryPage }) => {
+    await loginPage.goto();
+    await loginPage.login(users.standard.username, users.standard.password);
+    await inventoryPage.addToCart(product.name);
+    await expect(inventoryPage.cartBadge).toHaveText('1');
+    await inventoryPage.openCart();
   });
 
-  test('cart shows the added product and price', async ({ page }) => {
-    const line = page.getByTestId('inventory-item');
-
-    await expect(line).toHaveCount(1);
-    await expect(line.getByTestId('inventory-item-name')).toHaveText(product.name);
-    await expect(line.getByTestId('inventory-item-price')).toHaveText(product.price);
-    await expect(line.getByTestId('item-quantity')).toHaveText('1');
+  test('cart shows the added product and price', async ({ cartPage }) => {
+    await expect(cartPage.items).toHaveCount(1);
+    await expect(cartPage.itemName).toHaveText(product.name);
+    await expect(cartPage.itemPrice).toHaveText(product.price);
+    await expect(cartPage.itemQuantity).toHaveText('1');
   });
 
-  test('checkout requires all fields', async ({ page }) => {
-    await page.getByTestId('checkout').click();
-    const error = page.getByTestId('error');
-    const continueButton = page.getByTestId('continue');
+  test('checkout requires all fields', async ({ cartPage, checkoutPage }) => {
+    await cartPage.checkout();
 
-    await continueButton.click();
-    await expect(error).toHaveText('Error: First Name is required');
+    await checkoutPage.continue();
+    await expect(checkoutPage.error).toHaveText('Error: First Name is required');
 
-    await page.getByTestId('firstName').fill(customer.firstName);
-    await continueButton.click();
-    await expect(error).toHaveText('Error: Last Name is required');
+    await checkoutPage.fillDetails({ firstName: customer.firstName });
+    await checkoutPage.continue();
+    await expect(checkoutPage.error).toHaveText('Error: Last Name is required');
 
-    await page.getByTestId('lastName').fill(customer.lastName);
-    await continueButton.click();
-    await expect(error).toHaveText('Error: Postal Code is required');
+    await checkoutPage.fillDetails({ lastName: customer.lastName });
+    await checkoutPage.continue();
+    await expect(checkoutPage.error).toHaveText('Error: Postal Code is required');
   });
 
-  test('overview shows the correct order', async ({ page }) => {
-    await goToOverview(page);
+  test('overview shows the correct order', async ({ cartPage, checkoutPage }) => {
+    await cartPage.checkout();
+    await checkoutPage.fillDetails(customer);
+    await checkoutPage.continue();
 
-    await expect(page.getByTestId('title')).toHaveText('Checkout: Overview');
-    await expect(page.getByTestId('inventory-item-name')).toHaveText(product.name);
-    await expect(page.getByTestId('inventory-item-price')).toHaveText(product.price);
-    await expect(page.getByTestId('payment-info-value')).toHaveText('SauceCard #31337');
-    await expect(page.getByTestId('shipping-info-value')).toHaveText('Free Pony Express Delivery!');
-    await expect(page.getByTestId('subtotal-label')).toHaveText('Item total: $29.99');
-    await expect(page.getByTestId('tax-label')).toHaveText('Tax: $2.40');
-    await expect(page.getByTestId('total-label')).toHaveText('Total: $32.39');
+    await expect(checkoutPage.title).toHaveText('Checkout: Overview');
+    await expect(checkoutPage.itemName).toHaveText(product.name);
+    await expect(checkoutPage.itemPrice).toHaveText(product.price);
+    await expect(checkoutPage.paymentInfo).toHaveText('SauceCard #31337');
+    await expect(checkoutPage.shippingInfo).toHaveText('Free Pony Express Delivery!');
+    await expect(checkoutPage.subtotal).toHaveText(`Item total: ${product.price}`);
+    await expect(checkoutPage.tax).toHaveText(`Tax: ${product.tax}`);
+    await expect(checkoutPage.total).toHaveText(`Total: ${product.total}`);
   });
 
-  test('purchase completes with a confirmation', async ({ page }) => {
-    await goToOverview(page);
-    await page.getByTestId('finish').click();
+  test('purchase completes with a confirmation', async ({ cartPage, checkoutPage, inventoryPage }) => {
+    await cartPage.checkout();
+    await checkoutPage.fillDetails(customer);
+    await checkoutPage.continue();
+    await checkoutPage.finish();
 
-    await expect(page.getByTestId('title')).toHaveText('Checkout: Complete!');
-    await expect(page.getByTestId('complete-header')).toHaveText('Thank you for your order!');
-    await expect(page.getByTestId('shopping-cart-badge')).toBeHidden();
+    await expect(checkoutPage.title).toHaveText('Checkout: Complete!');
+    await expect(checkoutPage.confirmation).toHaveText('Thank you for your order!');
+    await expect(inventoryPage.cartBadge).toBeHidden();
   });
 });

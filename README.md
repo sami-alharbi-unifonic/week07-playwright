@@ -113,24 +113,34 @@ Each test gets a fresh browser context and logs in by itself. Test data is only 
 
 ## Test evidence
 
-The whole suite was run with 1 worker and with 3 workers on 2 December 2026.
+The suite was run on 3 December 2026. Each run has 22 results (11 tests on Chromium and Firefox).
 
-| Run       | Result                              | Time  |
-| --------- | ----------------------------------- | ----- |
-| 1 worker  | 22 passed (11 Chromium, 11 Firefox) | 56.3s |
-| 3 workers | 22 passed (11 Chromium, 11 Firefox) | 29.8s |
+| Run                  | Result             | Time  |
+| -------------------- | ------------------ | ----- |
+| 1 worker, first try  | 21 passed, 1 flaky | 1.7m  |
+| 1 worker, second try | 22 passed          | 1.4m  |
+| 3 workers            | 22 passed          | 35.9s |
 
-The HTML report of the 3 worker run shows 22 passed, 0 failed, 0 flaky and 0 skipped. The tests pass both one at a time and in parallel, which shows they do not depend on each other.
+The tests pass both one at a time and in parallel, which shows they do not depend on each other.
 
-Terminal output: `evidence/week07-workers1.txt` and `evidence/week07-workers3.txt`.
-
-The files `evidence/run1.txt` and `evidence/run2.txt` are the Week 6 baseline (20 passed).
+| File                                            | Shows                                   |
+| ----------------------------------------------- | --------------------------------------- |
+| `evidence/week07-workers1-flaky.txt` and `.png` | First 1 worker run, with the flaky test |
+| `evidence/week07-workers1.txt` and `.png`       | Second 1 worker run                     |
+| `evidence/week07-workers3.txt` and `.png`       | 3 worker run                            |
 
 ## Failures and blockers
 
-No test failed in either run. There are no blockers.
+There are no blockers. Two failures were found and investigated.
 
-One failure was found and fixed during the refactor:
+### 1. Flaky logout test
+
+1. In the first 1 worker run, "user can log out" failed once on Chromium.
+2. The error was `page.goto: net::ERR_NETWORK_CHANGED`, at the first step, when `LoginPage.goto()` opened the login page.
+3. The network connection of the test machine changed while the page was loading. The failure happened before any logout step, the retry passed, and the same test passed on Firefox and in every other run.
+4. Playwright marked it flaky instead of failed because `retries: 1` is set. No code change was needed.
+
+### 2. Format check on Windows
 
 1. `npm run format:check` failed on all 14 files on Windows.
 2. The code style was correct. Git on Windows checks files out with CRLF line endings, and Prettier expects LF by default.
@@ -138,7 +148,7 @@ One failure was found and fixed during the refactor:
 
 ## Known limitations
 
-1. The tests use the live public demo site, so they can fail if the site changes or is slow.
+1. The tests use the live public demo site, so they can fail if the site changes, the site is slow or the network drops.
 2. Only the standard and locked out demo accounts are used.
 3. Only one product (Sauce Labs Backpack) is used.
 4. Safari (WebKit) is not covered.

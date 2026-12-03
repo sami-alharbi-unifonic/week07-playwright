@@ -1,0 +1,57 @@
+
+Running 22 tests using 1 worker
+
+  ✓   1 [chromium] › tests\auth.spec.ts:9:3 › Authentication › standard user can log in (9.5s)
+  ✓   2 [chromium] › tests\auth.spec.ts:17:5 › Authentication › locked out user is rejected (3.0s)
+  ✓   3 [chromium] › tests\auth.spec.ts:17:5 › Authentication › wrong password is rejected (3.6s)
+  ✓   4 [chromium] › tests\auth.spec.ts:17:5 › Authentication › unknown user is rejected (2.8s)
+  ✓   5 [chromium] › tests\auth.spec.ts:17:5 › Authentication › username is required (3.2s)
+  ✓   6 [chromium] › tests\auth.spec.ts:17:5 › Authentication › password is required (3.3s)
+  ✘   7 [chromium] › tests\auth.spec.ts:25:3 › Authentication › user can log out (4.7s)
+  ✓   8 [chromium] › tests\auth.spec.ts:25:3 › Authentication › user can log out (retry #1) (11.8s)
+  ✓   9 [chromium] › tests\checkout.spec.ts:14:3 › Cart and checkout › cart shows the added product and price (3.6s)
+  ✓  10 [chromium] › tests\checkout.spec.ts:21:3 › Cart and checkout › checkout requires all fields (3.2s)
+  ✓  11 [chromium] › tests\checkout.spec.ts:36:3 › Cart and checkout › overview shows the correct order (3.8s)
+  ✓  12 [chromium] › tests\checkout.spec.ts:51:3 › Cart and checkout › purchase completes with a confirmation (3.3s)
+  ✓  13 [firefox] › tests\auth.spec.ts:9:3 › Authentication › standard user can log in (5.4s)
+  ✓  14 [firefox] › tests\auth.spec.ts:17:5 › Authentication › locked out user is rejected (2.4s)
+  ✓  15 [firefox] › tests\auth.spec.ts:17:5 › Authentication › wrong password is rejected (2.3s)
+  ✓  16 [firefox] › tests\auth.spec.ts:17:5 › Authentication › unknown user is rejected (3.0s)
+  ✓  17 [firefox] › tests\auth.spec.ts:17:5 › Authentication › username is required (3.1s)
+  ✓  18 [firefox] › tests\auth.spec.ts:17:5 › Authentication › password is required (2.9s)
+  ✓  19 [firefox] › tests\auth.spec.ts:25:3 › Authentication › user can log out (4.2s)
+  ✓  20 [firefox] › tests\checkout.spec.ts:14:3 › Cart and checkout › cart shows the added product and price (2.6s)
+  ✓  21 [firefox] › tests\checkout.spec.ts:21:3 › Cart and checkout › checkout requires all fields (3.5s)
+  ✓  22 [firefox] › tests\checkout.spec.ts:36:3 › Cart and checkout › overview shows the correct order (4.1s)
+  ✓  23 [firefox] › tests\checkout.spec.ts:51:3 › Cart and checkout › purchase completes with a confirmation (3.1s)
+
+
+  1) [chromium] › tests\auth.spec.ts:25:3 › Authentication › user can log out ──────────────────────
+
+    Error: page.goto: net::ERR_NETWORK_CHANGED at https://www.saucedemo.com/
+    Call log:
+      - navigating to "https://www.saucedemo.com/", waiting until "load"
+
+
+       at ..\pages\LoginPage.ts:13
+
+      11 |
+      12 |   async goto() {
+    > 13 |     await this.page.goto('/');
+         |                     ^
+      14 |   }
+      15 |
+      16 |   async login(username: string, password: string) {
+        at LoginPage.goto (C:\Users\Samialharbi\week07-playwright\pages\LoginPage.ts:13:21)
+        at C:\Users\Samialharbi\week07-playwright\tests\auth.spec.ts:6:21
+
+    Error Context: test-results\auth-Authentication-user-can-log-out-chromium\error-context.md
+
+  1 flaky
+    [chromium] › tests\auth.spec.ts:25:3 › Authentication › user can log out ───────────────────────
+  21 passed (1.7m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
